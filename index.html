@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIVILIAN ZERO — ZERO TWO STUDIOS</title>
+<meta name="author" content="ZERO TWO STUDIOS">
+<meta name="description" content="A first-person battle royale in development. Jump from a failing evacuation flight over Rio and outlast the other survivors for a seat on the last helicopter.">
+<link rel="icon" href="media/Icon-64.png">
+<link rel="stylesheet" href="media/tokens.css">
+<link rel="stylesheet" href="style.css">
+<body id="top">
+<main>
+<div class="frame">
+ <div class="sky"></div>
+ <div class="approach"></div>
+ <div class="dock"></div>
+ <div class="hill"></div>
+ <div id="object" aria-hidden="true"></div>
+ <section class="cover">
+  <header><a href="#top" aria-label="Civilian Zero"><img width="30" src="media/Zeichen-signal.svg" alt=""></a><nav><a href="#about">About us</a><a href="#waitlist">Join waitlist ↘</a></nav></header>
+  <h1><img src="media/Titel-paper.svg" alt="CIVILIAN ZERO"></h1>
+  <a class="scroll" href="#flight" aria-label="Scroll to the story"><span>↓</span>Scroll</a>
+ </section>
+ <section class="memory" id="flight"><p>Your evacuation flight is going down over Rio. Jump now and land on the docks, or hold on a few more seconds for the hillside rooftops?</p></section>
+ <section class="descent"><p>Your chute snaps open. Two more canopies drift past the yellow crane. They’re heading for the same containers you are.</p></section>
+ <section class="crossfire"><p>You land with a rescue knife. There’s a rifle between two containers, right where the cartels and the military are trading fire.</p></section>
+ <section class="map"><p>Your phone shows a way around the gas. To check the next turn, you have to look away from the stairs. The footsteps just stopped.</p></section>
+ <section class="escape"><p>You recognise the jacket ahead. He sat across the aisle. Now the gas is closing in, and the rescue helicopter only comes for the last team alive.</p></section>
+
+</div>
+<div id="fall"></div>
+</main>
+<aside id="waitlist">
+ <h2>Join the waitlist</h2>
+ <form method="post" action="./waitlist" id="signup">
+  <div class="field"><input aria-label="Email address" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Email address"><button aria-label="Join waitlist" disabled>→</button></div>
+  <div role="status">Sign up for Civilian Zero alpha updates.</div>
+ </form>
+</aside>
+<footer id="about">
+ <img src="media/Zeichen-paper.svg" alt="Civilian Zero" width="36">
+ <div><h2>About us</h2><p>We’re <span class="name">ZERO TWO STUDIOS</span>, two friends building Civilian Zero, a first-person battle royale where you can win without firing a shot. We’re working on a proof of concept for our first alpha.</p>
+ <small>Development models and AI-generated concept art</small>
+ <a id="download" hidden>Download</a></div>
+ <a href="#top">Back to top ↑</a>
+ <div class="credit">A game by <span class="studio">ZERO TWO STUDIOS</span><small class="asset-credit"><a href="https://sketchfab.com/3d-models/airbus-a320-200-02470bf974e645f78f5d9385a333e9e0">Airbus A320-200 by Dlourine</a> · custom livery, gear removed, web adaptation · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></div>
+</footer>
+<script src="config.js"></script>
+<script src="page.js"></script>
+</body></html>
