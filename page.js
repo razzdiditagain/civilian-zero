@@ -18,30 +18,28 @@ function update(){
   const live=motion.matches && !!window.drawScene
   document.body.classList.toggle('live',live)
   el('.scroll').hash=live?'fall':'flight'
-  const t=live?Math.min(8.4,scrollY/el('.frame').offsetHeight):0
-  const alpha=[1-clamp((t-.18)*2.4),clamp((t-.72)*2.2)*clamp((2.18-t)*2.6),clamp((t-2.18)*3.1)*clamp((3.67-t)*3.4),clamp((t-3.72)*2.6)*clamp((5.6-t)*2.6),clamp((t-5.7)*3)*clamp((7-t)*3),clamp((t-7.06)*3.2)]
+  const t=live?Math.min(9.6,scrollY/el('.frame').offsetHeight):0
+  const alpha=[1-clamp((t-.18)*2.4),clamp((t-.72)*2.2)*clamp((2.18-t)*2.6),clamp((t-2.18)*3.1)*clamp((3.67-t)*3.4),clamp((t-3.72)*2.6)*clamp((5.6-t)*2.6),clamp((t-5.7)*3)*clamp((7-t)*3),clamp((t-7.06)*3.2)*clamp((8.32-t)*3.6),clamp((t-8.32)*3)]
   sections.forEach((s,i)=>{
     s.style.opacity=live?alpha[i]:1
     s.inert=live&&i===0&&!alpha[i]
   })
   el('#object').hidden=!live
   if(!live)return
-  const descent=clamp((t-1.6)/2.21)
-  const bank=1-descent
-  const portrait=innerWidth<innerHeight
+  // One viewport of normal vertical travel. Keep the quay at a fixed scale.
+  const descent=clamp(t-1.54)
   const approach=el('.approach')
-  approach.style.opacity=clamp((t-1.62)*2.7)
-  const sweep=clamp((descent-.45)/.48)
-  const glide=sweep*sweep*(3-2*sweep)
-  approach.style.backgroundPosition=portrait?(84-28*glide)+'% center':'61% 45%'
-  const zoom=1.12+(portrait?.24:.08)*bank+.86*descent**2.5
-  approach.style.transform='rotate('+(-5*bank)+'deg) scale('+zoom+')'
+  approach.style.transform='translate3d(0,'+((1-descent)*100)+'%,0)'
+  // Keep the leading edge transparent until the image fills the viewport.
+  // Then carry the feather upwards at the same speed as the incoming image.
+  const reveal=clamp((t-2.54)/.45)
+  approach.style.maskPosition='0 '+(100*reveal)+'%'
   el('.dock').style.opacity=clamp((t-3.38)*2.4)
   el('.hill').style.opacity=clamp((t-5.37)*2)
   el('.dock').style.transform='scale('+(1+.25*clamp((t-3.38)/2.4))+')'
   el('.hill').style.transform='scale('+(1.04+clamp((t-5.37)/3)*.22)+')'
   // Hold the objects back for the descent over the harbour.
-  const sceneTime=t<2.12?t:t<5.76?2.12+clamp((t-3.52)/2.24)*1.68:3.8+clamp((t-7.55)/.85)*.9
+  const sceneTime=t<2.12?t:t<5.76?2.12+clamp((t-3.52)/2.24)*1.68:3.8
   window.drawScene(sceneTime,t)
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
@@ -61,12 +59,8 @@ start()
 
 const form=el('#signup'), field=form.elements.email, submit=form.querySelector('button')
 const message=form.querySelector('[role=status]')
-const local=false
+const local=location.hostname==='127.0.0.1' || location.hostname==='localhost'
 const endpoint=game.waitlist.startsWith('https://')?game.waitlist:local?'./waitlist':''
-if(!endpoint){
-  el('#waitlist').hidden=true
-  el('a[href="#waitlist"]').hidden=true
-}
 if(endpoint)submit.disabled=false
 else message.textContent=location.protocol==='file:'?'Open the local preview to join the waitlist.':'Signups are not open yet.'
 el('a[href="#waitlist"]').addEventListener('click',()=>field.focus({preventScroll:true}))
