@@ -7,7 +7,6 @@ try {
     el('#download').hidden = false
   }
 } catch {}
-document.title = 'CIVILIAN ZERO — ' + game.studio
 document.querySelector('meta[name=author]').content = game.studio
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 const clamp = x => Math.min(1,Math.max(0,x))
