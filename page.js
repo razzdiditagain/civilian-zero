@@ -1,5 +1,4 @@
 const el = selector => document.querySelector(selector)
-document.querySelectorAll('.studio,.name').forEach(node => node.textContent = game.studio)
 try {
   const url = new URL(game.download)
   if (url.protocol === 'https:') {
@@ -7,7 +6,6 @@ try {
     el('#download').hidden = false
   }
 } catch {}
-document.querySelector('meta[name=author]').content = game.studio
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 const clamp = x => Math.min(1,Math.max(0,x))
 function smooth(from,to,t){
